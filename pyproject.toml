@@ -1,3 +1,66 @@
 [build-system]
-requires = ["setuptools>=64.0"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "pysrtkit"
+description = "A modern, API-compatible SubRip (.srt) subtitle parser and writer"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "kurianbenoy", email = "kurian.bkk@gmail.com" }]
+maintainers = [{ name = "kurianbenoy", email = "kurian.bkk@gmail.com" }]
+keywords = ["srt", "subrip", "subtitles", "captions", "pysrt"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Markup",
+]
+dependencies = ["chardet>=3.0.2"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0",
+    "pytest>=7.0",
+    "ruff>=0.1",
+    "twine>=4.0",
+]
+
+[project.scripts]
+srt = "pysrtkit.commands:main"
+pysrtkit = "pysrtkit.commands:main"
+
+[project.urls]
+Homepage = "https://github.com/kurianbenoy/pysrtkit"
+Repository = "https://github.com/kurianbenoy/pysrtkit"
+Issues = "https://github.com/kurianbenoy/pysrtkit/issues"
+Changelog = "https://github.com/kurianbenoy/pysrtkit/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["pysrtkit*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pysrtkit.version.VERSION_STRING" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
